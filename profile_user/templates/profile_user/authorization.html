@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Банк — Вход в приложение</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'profile_user/css/authorization.css' %}">
+</head>
+<body>
+<div class="bg-decoration">
+    <div class="line-1"></div>
+    <div class="line-2"></div>
+    <div class="circle-blur"></div>
+</div>
+
+<div class="auth-card">
+    <div class="brand-header">
+        <div class="bank-icon"><i class="fas fa-university"></i></div>
+        <div class="bank-name">FinTrust Bank</div>
+        <div class="bank-slogan">надёжность, проверенная временем</div>
+    </div>
+
+    <div class="form-container">
+        <div class="welcome-text">Рады видеть снова</div>
+        <div class="subtitle">Войдите с помощью почты и пароля</div>
+
+        <form id="loginForm" method="post">
+            {% csrf_token %}
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Ваша почта</span>
+                </div>
+                <input type="email" id="phoneInput" class="input-field" name="email"
+                       placeholder="vanya@bk.ru">
+            </div>
+
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-lock"></i>
+                    <span>Пароль</span>
+                </div>
+                <input type="password" id="passwordInput" class="input-field" name="password"
+                       placeholder="Введите пароль">
+            </div>
+
+            <div class="options-row">
+                <label class="checkbox">
+                    <input type="checkbox" id="rememberCheck"> Запомнить меня
+                </label>
+                <a href="#" class="forgot-link" id="forgotBtn">Забыли
+                    пароль?</a>
+            </div>
+
+            <button type="submit" class="login-btn">
+                <i class="fas fa-arrow-right-to-bracket"></i> Войти
+            </button>
+        </form>
+
+        <div class="divider">
+            <div class="divider-line"></div>
+            <span>безопасный канал</span>
+            <div class="divider-line"></div>
+        </div>
+
+        <div class="demo-note">
+            🔐 Тестовый доступ: <a href="#" id="demoFill">заполнить
+            демо-данными</a><br>
+            <span style="font-size:12px;"> +7 (900) 123-45-67 / demo1234</span>
+        </div>
+    </div>
+</div>
+
+<div id="toastMsg" class="toast-msg"></div>
+{#<script src="{% static 'profile_user/js/authorization.js' %}"></script>#}
+</body>
+</html>

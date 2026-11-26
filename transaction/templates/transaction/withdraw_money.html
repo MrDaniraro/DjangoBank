@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FinTrust — Снятие денег</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'transaction/css/withdraw_money.css' %}">
+</head>
+<body>
+
+<div class="bg-decoration">
+    <div class="line-1"></div>
+    <div class="line-2"></div>
+    <div class="circle-blur"></div>
+</div>
+
+<div class="withdraw-card">
+    <!-- Шапка -->
+    <div class="brand-header">
+        <div class="bank-icon"><i class="fas fa-university"></i></div>
+        <div class="bank-name">FinTrust Bank</div>
+        <div class="bank-slogan">снятие денег</div>
+    </div>
+
+    <div class="form-container">
+        <div class="page-title">Снять деньги</div>
+        <div class="page-subtitle">Вывод средств на вашу карту или счёт</div>
+
+        <!-- ===== БЛОК УСПЕХА (показывается при успешном снятии) ===== -->
+        <!--
+        <div class="success-message">
+            <div class="icon"><i class="fas fa-check-circle"></i></div>
+            <div class="text">
+                <strong>✅ Средства успешно сняты</strong>
+                Сумма <strong>5 000 ₽</strong> зачислена на вашу карту.
+                Номер транзакции: #4829-01
+            </div>
+        </div>
+        -->
+
+        <!-- Текущий баланс -->
+        <div class="balance-display">
+            <span class="label"><i class="fas fa-wallet"></i> Текущий баланс</span>
+            <span class="amount">{{ summ }}<small>₽</small></span>
+        </div>
+
+        <!-- Форма -->
+        <form action="#" method="POST">
+            {% csrf_token %}
+            <!-- Сумма снятия -->
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Сумма снятия</span>
+                </div>
+                <div class="amount-row">
+                    <div class="input-group">
+                        <input type="number" id="withdrawAmount" class="input-field" placeholder="Введите сумму" step="1" min="1" value="1000" name="amount">
+                    </div>
+                    <select id="withdrawCurrency" class="currency-select">
+                        <option value="RUB">₽ RUB</option>
+                        <option value="USD">$ USD</option>
+                        <option value="EUR">€ EUR</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Быстрые суммы -->
+            <div class="quick-amounts">
+                <button type="button" class="qa-btn" onclick="document.getElementById('withdrawAmount').value='500'">500 ₽</button>
+                <button type="button" class="qa-btn" onclick="document.getElementById('withdrawAmount').value='1000'">1 000 ₽</button>
+                <button type="button" class="qa-btn" onclick="document.getElementById('withdrawAmount').value='3000'">3 000 ₽</button>
+                <button type="button" class="qa-btn" onclick="document.getElementById('withdrawAmount').value='5000'">5 000 ₽</button>
+                <button type="button" class="qa-btn" onclick="document.getElementById('withdrawAmount').value='10000'">10 000 ₽</button>
+            </div>
+
+            <!-- Информация о снятии -->
+            <div class="withdraw-info">
+                <div class="row">
+                    <span>Сумма снятия</span>
+                    <span class="value" id="displayAmount">1 000 ₽</span>
+                </div>
+                <div class="row">
+                    <span>Комиссия</span>
+                    <span class="value">0 ₽</span>
+                </div>
+                <div class="divider-light"></div>
+                <div class="row" style="font-weight:700; font-size:15px;">
+                    <span>Итого списание</span>
+                    <span class="value" id="displayTotal">1 000 ₽</span>
+                </div>
+            </div>
+
+            <!-- Кнопка снятия (всегда активна) -->
+            <button type="submit" class="withdraw-btn">
+                <i class="fas fa-arrow-right-to-bracket"></i> Снять деньги
+            </button>
+        </form>
+
+        <div class="divider">
+            <div class="divider-line"></div>
+            <span>безопасный вывод</span>
+            <div class="divider-line"></div>
+        </div>
+
+        <div class="back-link">
+            <a href="/profile/"><i class="fas fa-arrow-left"></i> Вернуться в профиль</a>
+            <span style="display:block; font-size:12px; color:#b8a088; margin-top:4px;">
+                Время обработки: до 5 минут
+            </span>
+        </div>
+    </div>
+</div>
+</body>
+</html>

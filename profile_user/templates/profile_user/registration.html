@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Банк — Регистрация нового клиента</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'profile_user/css/registration.css' %}">
+</head>
+<body>
+<div class="bg-decoration">
+    <div class="line-1"></div>
+    <div class="line-2"></div>
+    <div class="circle-blur"></div>
+</div>
+
+<div class="register-card">
+    <div class="brand-header">
+        <div class="bank-icon"><i class="fas fa-university"></i></div>
+        <div class="bank-name">FinTrust Bank</div>
+        <div class="bank-slogan">откройте счёт за пару минут</div>
+    </div>
+
+    <div class="form-container">
+        <div class="welcome-text">Создайте профиль</div>
+        <div class="subtitle">Для регистрации заполните все поля</div>
+
+        <form id="registerForm" method="post">
+            {% csrf_token %}
+            <div class="row-2cols">
+                <div class="input-group">
+                    <div class="input-label"><i class="fas fa-user"></i><span>Имя</span>
+                    </div>
+                    <input type="text" id="firstName" class="input-field"
+                           placeholder="Алексей" autocomplete="given-name" name="username">
+                </div>
+                <div class="input-group">
+                    <div class="input-label"><i
+                            class="fas fa-user-tag"></i><span>Фамилия</span>
+                    </div>
+                    <input type="text" id="lastName" class="input-field"
+                           placeholder="Иванов" autocomplete="family-name" name="lastname">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="input-label"><i class="fas fa-envelope"></i><span>Электронная почта</span>
+                </div>
+                <input type="email" id="email" class="input-field"
+                       placeholder="ivanov@example.com" autocomplete="email" name="email">
+            </div>
+
+            <div class="input-group">
+                <div class="input-label"><i
+                        class="fas fa-mobile-alt"></i><span>Номер телефона</span>
+                </div>
+                <input type="tel" id="phone" class="input-field"
+                       placeholder="+7 (___) ___-__-__" autocomplete="tel" name="phone">
+            </div>
+
+            <div class="input-group">
+                <div class="input-label"><i class="fas fa-lock"></i><span>Пароль</span>
+                </div>
+                <input type="password" id="password" class="input-field"
+                       placeholder="••••••••" autocomplete="new-password" name="password">
+                <div class="password-strength" id="passwordHint">мин. 6
+                    символов, буквы+цифры
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="input-label"><i class="fas fa-repeat"></i><span>Повторите пароль</span>
+                </div>
+                <input type="password" id="confirmPassword" class="input-field"
+                       placeholder="••••••••" name="passwordReplay">
+            </div>
+
+            <div class="input-group">
+                <div class="input-label"><i
+                        class="fas fa-shield-alt"></i><span>Кодовое слово</span>
+                </div>
+                <input type="text" id="secretWord" class="input-field"
+                       placeholder="например: берёза, вереск, рассвет" name="secretWord">
+                <div class="password-strength" style="font-size:11px;">
+                    используется для восстановления доступа
+                </div>
+            </div>
+
+            <div class="agree-row">
+                <label class="checkbox">
+                    <input type="checkbox" id="agreeTerms"> Я принимаю условия
+                    пользовательского соглашения и даю согласие на обработку
+                    персональных данных
+                </label>
+            </div>
+
+            <button type="submit" class="register-btn">
+                <i class="fas fa-user-plus"></i> Зарегистрироваться
+            </button>
+        </form>
+
+        <div class="divider">
+            <div class="divider-line"></div>
+            <span>уже с нами?</span>
+            <div class="divider-line"></div>
+        </div>
+
+        <div class="login-link">
+            <a href="authorization/">Войти
+                в личный кабинет →</a>
+        </div>
+    </div>
+</div>
+
+<div id="toastMsg" class="toast-msg"></div>
+
+</body>
+</html>

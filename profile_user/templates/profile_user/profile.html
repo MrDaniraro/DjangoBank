@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FinTrust Bank — Личный кабинет</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'profile_user/css/profile.css' %}">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-university"></i> FinTrust Bank
+        </div>
+        <button class="logout-btn" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i><a href="/authorization/"></a> Выйти
+        </button>
+    </div>
+
+    <div class="dashboard">
+        <!-- левая колонка: профиль -->
+        <div class="profile-card">
+            <div class="section-title">
+                <i class="fas fa-user-circle"></i> Личная информация
+            </div>
+
+            <div class="profile-field">
+                <div class="field-label"><i class="fas fa-user"></i> Имя</div>
+                <div class="field-value" id="firstNameField">
+                    <span id="firstNameText">{{ user.username }}</span>
+                    <i class="fas fa-pencil-alt edit-icon" data-field="firstName"></i>
+                </div>
+            </div>
+
+            <div class="profile-field">
+                <div class="field-label"><i class="fas fa-user-tag"></i> Фамилия</div>
+                <div class="field-value" id="lastNameField">
+                    <span id="lastNameText">{{ user.last_name }}</span>
+                    <i class="fas fa-pencil-alt edit-icon" data-field="lastName"></i>
+                </div>
+            </div>
+
+            <div class="profile-field">
+                <div class="field-label"><i class="fas fa-envelope"></i> Электронная почта</div>
+                <div class="field-value" id="emailField">
+                    <span id="emailText">{{ user.email }}</span>
+                    <i class="fas fa-pencil-alt edit-icon" data-field="email"></i>
+                </div>
+            </div>
+
+            <div class="profile-field">
+                <div class="field-label"><i class="fas fa-mobile-alt"></i> Номер телефона</div>
+                <div class="field-value" id="phoneField">
+                    <span id="phoneText">{{ user.phone }}</span>
+                    <i class="fas fa-pencil-alt edit-icon" data-field="phone"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- правая колонка: баланс и операции -->
+        <div>
+            <div class="balance-card">
+                <div class="balance-label">
+                    <i class="fas fa-wallet"></i> ТЕКУЩИЙ БАЛАНС
+                </div>
+                <div class="balance-amount" id="balanceAmount">
+                    {{ summ }}
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                    <select id="currencySelect" class="currency-select">
+                        <option value="RUB">🇷🇺 RUB</option>
+                        <option value="USD">💵 USD</option>
+                        <option value="EUR">💶 EUR</option>
+                    </select>
+                    <div class="action-buttons">
+                        <button class="btn-action" id="transferBtn"><i class="fas fa-transfer-circle"></i> <a href='/transaction/transfer/'> Перевести</a></button>
+                        <button class="btn-action" id="depositBtn"><i class="fas fa-plus-circle"></i> <a href='/transaction/up_balance/'>Пополнить</a></button>
+                        <button class="btn-action" id="withdrawBtn"><i class="fas fa-minus-circle"></i> <a href="/transaction/withdraw_money">Снять</a></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-card">
+    <div class="section-title">
+        <i class="fas fa-history"></i> Последние операции
+        <span class="history-count">{{ history|length }}</span>
+    </div>
+
+    <div id="transactionsList">
+        {% if history %}
+            {% for transaction in history %}
+                <div class="transaction-item {% if transaction.from_user == user %}transaction-out{% else %}transaction-in{% endif %}">
+                    <div class="transaction-icon">
+                        {% if transaction.from_user == user %}
+                            <i class="fas fa-arrow-up"></i>
+                        {% else %}
+                            <i class="fas fa-arrow-down"></i>
+                        {% endif %}
+                    </div>
+                    <div class="transaction-info">
+                        <div class="transaction-users">
+                            <span class="from-user">
+                                {% if transaction.from_user == user %}
+                                    Вы
+                                {% else %}
+                                    {{ transaction.from_user.username }}
+                                {% endif %}
+                            </span>
+                            <i class="fas fa-arrow-right transaction-arrow"></i>
+                            <span class="to-user">
+                                {% if transaction.to_user == user %}
+                                    Вы
+                                {% else %}
+                                    {{ transaction.to_user.username }}
+                                {% endif %}
+                            </span>
+                        </div>
+                        <div class="transaction-meta">
+                            <span class="transaction-time">
+                                <i class="far fa-clock"></i> {{ transaction.time|date:"d.m.Y H:i" }}
+                            </span>
+                            <span class="transaction-id">#{{ transaction.id }}</span>
+                        </div>
+                    </div>
+                    <div class="transaction-amount {% if transaction.from_user == user %}amount-out{% else %}amount-in{% endif %}">
+                        {% if transaction.from_user == user %}
+                            −
+                        {% else %}
+                            +
+                        {% endif %}
+                        {{ transaction.amount }} ₽
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-history">
+                <i class="fas fa-inbox"></i>
+                <p>У вас пока нет операций</p>
+                <span>Совершите первый перевод или пополнение</span>
+            </div>
+        {% endif %}
+    </div>
+</div>
+<!-- модальное окно редактирования -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle">Редактировать</h3>
+        <input type="text" id="modalInput" class="modal-input" placeholder="Введите новое значение">
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-save" id="modalSaveBtn">Сохранить</button>
+            <button class="modal-btn modal-btn-cancel" id="modalCancelBtn">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<!-- модальное окно для пополнения/снятия -->
+<div id="amountModal" class="modal">
+    <div class="modal-content">
+        <h3 id="amountModalTitle">Пополнение баланса</h3>
+        <input type="number" id="amountInput" class="modal-input" placeholder="Введите сумму" step="100" min="1">
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-save" id="amountModalSaveBtn">Подтвердить</button>
+            <button class="modal-btn modal-btn-cancel" id="amountModalCancelBtn">Отмена</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

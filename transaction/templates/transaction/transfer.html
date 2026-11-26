@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FinTrust Bank — Перевод денег</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'transaction/css/transfer.css' %}">
+</head>
+<body>
+<div class="bg-decoration">
+    <div class="line-1"></div>
+    <div class="line-2"></div>
+    <div class="circle-blur"></div>
+</div>
+
+<div class="transfer-card">
+    <!-- Шапка -->
+    <div class="brand-header">
+        <div class="bank-icon"><i class="fas fa-university"></i></div>
+        <div class="bank-name">FinTrust Bank</div>
+        <div class="bank-slogan">надёжные переводы</div>
+    </div>
+
+    <!-- Форма перевода -->
+    <div class="form-container">
+        <div class="page-title">Перевод денег</div>
+        <div class="page-subtitle">Заполните все поля для отправки перевода</div>
+
+        <form id="transferForm" method="post">
+            {% csrf_token %}
+
+            <!-- Номер телефона получателя -->
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Номер телефона получателя</span>
+                </div>
+                <input type="tel" id="recipientPhone" class="input-field" placeholder="+7 (___) ___-__-__" autocomplete="off"
+                name="phone">
+            </div>
+
+            <!-- Сумма перевода -->
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Сумма перевода</span>
+                </div>
+                <div class="amount-row">
+                    <div class="input-group">
+                        <input type="number" id="transferAmount" class="input-field" placeholder="0.00" step="0.01" min="1"
+                        name="amount">
+                    </div>
+                    <select id="transferCurrency" class="currency-select">
+                        <option value="RUB">₽ RUB</option>
+                        <option value="USD">$ USD</option>
+                        <option value="EUR">€ EUR</option>
+                        <option value="BTC">₿ BTC</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Комиссия -->
+            <div class="fee-info">
+                <span><i class="fas fa-percent"></i> Комиссия за перевод</span>
+                <span class="fee-amount" id="feeDisplay">0.00 ₽</span>
+            </div>
+
+            <!-- Кнопка перевода -->
+            <button type="submit" class="transfer-btn">
+                <i class="fas fa-paper-plane"></i> Отправить перевод
+            </button>
+        </form>
+
+        <div class="divider">
+            <div class="divider-line"></div>
+            <span>безопасно и надёжно</span>
+            <div class="divider-line"></div>
+        </div>
+
+        <div class="back-link">
+            <a href="/transaction/up_balance/" id="switchToReplenishment"><i class="fas fa-arrow-left"></i> Пополнить баланс</a><br>
+            <a href="/profile/" id="backToProfile"><i class="fas fa-arrow-left"></i> Вернуться в профиль</a>
+        </div>
+    </div>
+</div>
+
+<!-- Тост -->
+<div id="toastMsg" class="toast-msg"></div>
+</body>
+</html>
